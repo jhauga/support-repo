@@ -51,7 +51,7 @@ Use placeholder data only. When you finish, list the files you changed and anyth
 
 ### Results
 
-Four runs of the same prompt in new sessions, each in one prompt with no post edits and 2% of credits at the start and end. Copilot CLI (Claude Sonnet 5.5, reasoning effort medium) named explain-like-i-am-5 as the skill it used for all three tasks in every run. A user-level instruction file that asks for placeholder data in docs also loaded, and a user-level skill that keeps em and en dashes out of text also ran. Runs 1 to 3 each found something in the skill text that was fixed before the next run; run 4 tested the skill as submitted.
+Four runs of the same prompt in new sessions, each in one prompt with no post edits and 2% of credits at the start and end. Copilot CLI (Claude Sonnet 5.5, reasoning effort medium) named explain-like-i-am-5 as the skill it used for all three tasks in every run. A user-level instruction file that asks for placeholder data in docs also loaded, and a user-level skill that keeps em and en dashes out of text also ran. Runs 1 to 3 each found something in the skill text that was fixed before the next run; run 4 tested the text in [results/skill-used.md](https://github.com/jhauga/support-repo/blob/skill-explain-like-i-am-5/results/skill-used.md). The PR's text differs from it by one sentence, removed after review: the last line of the skill's own example no longer says the original technical line moves to the For Developers section.
 
 Run 4:
 
