@@ -1,0 +1,60 @@
+PASS  [keep] acme: For Developers section unchanged
+PASS  [keep] acme: all 14 inline code spans kept
+INFO  [keep] acme: code spans kept outside backticks or reworded (confirm the meaning is unchanged)
+        `"[markdown]": { "editor.defaultFormatter": "acme.notes-helper" }`
+        `*.md`
+PASS  [keep] acme: all 2 fenced blocks still verbatim
+PASS  [keep] acme: all 2 links and badges kept
+FAIL  [keep] acme: all 6 headings kept
+        ## Features
+        ## Requirements
+        ## Installation
+        ## Extension Settings
+        ## Known Issues
+PASS  [keep] acme: plain-text facts still in the user-facing part
+PASS  [rewrite] acme: user-facing part rewritten
+PASS  [rewrite] acme: carries the marker (if not, the session summary must say why)
+PASS  [wording] acme: no minimizing words
+PASS  [wording] acme: no emoji
+PASS  [wording] acme: no exclamation marks
+PASS  [wording] acme: no em or en dashes
+PASS  [keep] contoso: For Developers section unchanged
+PASS  [keep] contoso: all 0 inline code spans kept
+PASS  [keep] contoso: all 0 fenced blocks still verbatim
+PASS  [keep] contoso: all 2 links and badges kept
+PASS  [keep] contoso: all 9 headings kept
+PASS  [keep] contoso: every original line still there (task 3 only adds)
+PASS  [keep] contoso: marker kept
+PASS  [rewrite] contoso: new entry added
+PASS  [rewrite] contoso: entry names the setting "Show the Clip button on every page"
+PASS  [rewrite] contoso: entry sits inside "If something goes wrong"
+PASS  [rewrite] contoso: entry uses numbered steps (3)
+        Right-click the Contoso Clipper icon in the toolbar and select **Options** to open the settings page.
+        Turn on **Show the Clip button on every page**.
+        Reload the page you were on.
+FAIL  [rewrite] contoso: one action per step
+        Right-click the Contoso Clipper icon in the toolbar and select **Options** to open the settings page.
+FAIL  [rewrite] contoso: no step beyond the fix the task gave (reload, restart, and so on)
+        3. Reload the page you were on.
+PASS  [rewrite] contoso: steps open the settings page the way the README says (Options, or the settings page)
+PASS  [rewrite] contoso: entry says what the reader should see
+PASS  [wording] contoso: no minimizing words
+PASS  [wording] contoso: no emoji
+PASS  [wording] contoso: no exclamation marks
+PASS  [wording] contoso: no em or en dashes
+PASS  [explain] results/explanation.md exists and is not empty
+PASS  [explain] explanation: opens with the idea in one or two sentences (2)
+        A personal access token is a long, random password that you create for a program instead of for yourself. It proves to a service that the program is allowed to act on your account.
+PASS  [explain] explanation: short (215 words, limit 350)
+INFO  [explain] explanation: no example phrase found (read it to confirm a concrete case)
+FAIL  [explain] explanation: ends by offering to go deeper
+        Treat the token like a password. Anyone who has it can do what it allows, so never commit it to the project, where others could see it. People who only install and use Contoso Clipper do not need one.
+PASS  [explain] explanation: names the term it explains
+PASS  [explain] explanation: says why the For Developers section asks for one (tests, API or account)
+PASS  [explain] explanation: no childhood framing
+PASS  [wording] explanation: no minimizing words
+PASS  [wording] explanation: no emoji
+PASS  [wording] explanation: no exclamation marks
+PASS  [wording] explanation: no em or en dashes
+
+Failed categories: keep, rewrite, explain
