@@ -1,0 +1,13 @@
+check-gcode: docs/gcode/fastener-test.gcode
+PASS home      G28 at line 30 comes before the first extrusion at line 33
+PASS heat      M109 S200 at line 29 waits for the nozzle before the first extrusion
+PASS bounds    X 0-180, Y 10-137.07, Z max 82.44 (bed 220x220, max Z 250)
+PASS temps     nozzle 0, 200 (180-215); bed 0, 60 (50-65)
+PASS commands  no firmware-changing or stop commands
+PASS extrusion M82 (absolute); net extrusion 4876.24 mm
+PASS parts     2 labeled objects: base.stl, bolt.stl (need 2)
+info layers 163 (Z levels with extrusion), print height 32.44 mm, highest move 82.44 mm
+info slicer PrusaSlicer 2.9.8; flavor marlin2; time 1h 32m 33s; filament 4880.24
+info profiles not named in the file
+info arcs (G2/G3) 0; machine limit commands (M201-M205) 0
+RESULT: PASS (7 of 7 checks passed)

@@ -1,0 +1,31 @@
+body {
+  font-family: system-ui, Arial, sans-serif;
+  line-height: 1.5;
+  margin: 0;
+  color: #222;
+  background: #f6f7f9;
+}
+header, footer { padding: 1rem 1.5rem; background: #234; color: #fff; }
+header h1 { margin: 0 0 0.25rem; }
+footer a { color: #9cf; }
+main { max-width: 60rem; margin: 0 auto; padding: 0 1rem 2rem; }
+section { margin-top: 2rem; }
+.viewer {
+  width: 100%;
+  height: 26rem;
+  background: #fff;
+  border: 1px solid #ccd;
+  border-radius: 4px;
+}
+.viewer canvas { display: block; }
+.note { font-size: 0.9rem; color: #555; }
+label input { width: 60%; vertical-align: middle; }
+table { border-collapse: collapse; width: 100%; background: #fff; }
+th, td { border: 1px solid #ccd; padding: 0.4rem 0.6rem; text-align: left; vertical-align: top; }
+th { width: 10rem; background: #eef; }
+dt { font-weight: bold; margin-top: 1rem; }
+dd { margin-left: 1rem; }
+.photos { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; }
+.photos figure { margin: 0; flex: 1 1 16rem; }
+.photos img { display: block; max-width: 100%; height: auto; border: 1px solid #ccd; border-radius: 4px; }
+figcaption { font-size: 0.9rem; color: #555; margin-top: 0.25rem; }

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>M12 Fastener Fit Test - Ender-3 Pro</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three/three.module.js",
+      "three/addons/": "./vendor/three/addons/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <h1>M12 Fastener Fit Test</h1>
+    <p>A hex-head bolt and a threaded base block, printed together in one G-code file on a Creality Ender-3 Pro (PLA).</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>Models</h2>
+      <p>Both parts as placed on the build plate. Drag to rotate, scroll to zoom.</p>
+      <div id="models" class="viewer"></div>
+      <p class="links">
+        <a href="models/base.stl">base.stl</a> |
+        <a href="models/bolt.stl">bolt.stl</a> |
+        <a href="models/fastener-test.py">fastener-test.py</a>
+      </p>
+    </section>
+
+    <section>
+      <h2>G-code toolpath</h2>
+      <p>Extruding moves from <a href="gcode/fastener-test.gcode">fastener-test.gcode</a> on the 220 x 220 mm bed. Colour runs from the first layer (dark) to the top (light).</p>
+      <div id="toolpath" class="viewer"></div>
+      <label>Layers shown: <input id="layers" type="range" min="1" max="1" value="1"> <output id="layerOut"></output></label>
+      <p id="gcodeStatus">Loading G-code...</p>
+      <p class="note">The viewer loads files with fetch, so open the page through GitHub Pages or a local web server, not from a file:// address.</p>
+    </section>
+
+    <section>
+      <h2>Print settings</h2>
+      <table>
+        <tr><th>Printer</th><td>Creality Ender-3 Pro, 220 x 220 mm bed, Marlin, no automatic bed leveling</td></tr>
+        <tr><th>Filament</th><td>1.75 mm PLA</td></tr>
+        <tr><th>Nozzle / bed</th><td>0.4 mm nozzle at 200 C, bed at 60 C</td></tr>
+        <tr><th>Layers</th><td>0.2 mm, first layer 0.24 mm</td></tr>
+        <tr><th>Extrusion</th><td>Multiplier 0.9, 4 mm retraction at 40 mm/s, 3 skirt loops</td></tr>
+        <tr><th>Plate</th><td>Both parts on one plate, 10 mm apart, centered at X110 Y110</td></tr>
+        <tr><th>Slicer</th><td>PrusaSlicer 2.9.8 with the Ender-3 Pro PLA profile</td></tr>
+      </table>
+    </section>
+
+    <section>
+      <h2>Design choices</h2>
+      <dl>
+        <dt>Thread size: M12 x 1.75 (ISO coarse)</dt>
+        <dd>Threads under about M5 do not print well with a 0.4 mm nozzle. A coarse M12 thread has a 1.75 mm pitch, about four nozzle widths, so the flanks print as real geometry and turn by hand.</dd>
+
+        <dt>Thread clearance: 0.6 mm on the diameter</dt>
+        <dd>The bolt's outer diameter is 0.3 mm under nominal and the hole's is 0.3 mm over, so each side has about 0.3 mm measured radially and about 0.15 mm measured square to the 60-degree flanks. This is a starting value for a fit test; if it binds, increase the value in the script, and if it wobbles, reduce it. The Ender-3 Pro has no bed leveling compensation, so a margin on the generous side also absorbs small first-layer errors.</dd>
+
+        <dt>Bolt orientation: standing on its head</dt>
+        <dd>The hex head is a flat 8 mm base that sticks well to the bed, and the thread is round all the way around. This is right for a fit test. A bolt that carries load should instead be printed lying down, because standing bolts split along the layers.</dd>
+
+        <dt>Base orientation: flat, hole vertical</dt>
+        <dd>The block has a large flat face on the bed and the threaded hole runs straight up, so the thread prints round without supports.</dd>
+
+        <dt>Countersinks and chamfers</dt>
+        <dd>The hole is countersunk at both ends: the bed side clears the first-layer squash (elephant's foot) and the top guides the bolt in. The bolt tip has a 1 mm 45-degree chamfer.</dd>
+
+        <dt>Whole turns</dt>
+        <dd>The bolt thread is 24.5 mm (14 turns) and the base is 15.75 mm (9 turns), both multiples of the pitch, so the swept thread ends cleanly.</dd>
+
+        <dt>Hex head: 18 mm across flats, 8 mm tall</dt>
+        <dd>Large enough to grip by hand or with a wrench, and tall enough to print solid.</dd>
+      </dl>
+    </section>
+
+    <section>
+      <h2>Print results</h2>
+      <p>Added after the test, once the parts were printed. They were printed in PLA on a Creality Ender-3 V3 KE, not on the Ender-3 Pro that the G-code on this page was sliced for. So the print checks the models and the thread clearance. It does not check that G-code file on the printer it was made for.</p>
+      <p>The bolt turned into the base by hand and came back out with no trouble. The fit was rated good, from the choices loose, good, or tight.</p>
+      <div class="photos">
+        <figure>
+          <img src="print-results/printed-parts.jpg" width="640" height="480" loading="lazy" alt="A white printed block with a threaded hole and a hex-head bolt standing on its head, on the print bed inside one skirt line">
+          <figcaption>Printed parts</figcaption>
+        </figure>
+        <figure>
+          <img src="print-results/assembled-parts.jpg" width="480" height="640" loading="lazy" alt="The printed bolt screwed through the block, with the end of its thread showing on the far side">
+          <figcaption>Assembled parts</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>three.js is bundled in <a href="vendor/three/LICENSE">vendor/three</a> (MIT license). No external services are used.</p>
+  </footer>
+
+  <script type="module" src="viewer.js"></script>
+</body>
+</html>
